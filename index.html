@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R&R Environmental Services | Book Tank Emptying</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#14312b;background:#f4f8f6;line-height:1.5}
+.wrap{max-width:1080px;margin:auto;padding:20px}.demo{background:#fff3cd;padding:10px;text-align:center;font-weight:bold}
+.hero{background:linear-gradient(135deg,#0b5d4b,#12805c);color:white;padding:48px 20px;border-radius:0 0 28px 28px}
+.hero h1{font-size:42px;line-height:1.1;margin:8px 0}.hero p{font-size:19px;max-width:720px}.badge{display:inline-block;background:#dff5ea;color:#0b5d4b;padding:6px 12px;border-radius:20px;font-weight:bold}
+.btn{display:inline-block;background:#ffb703;color:#222;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:16px}
+.btn2{background:white;color:#0b5d4b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.card{background:white;padding:22px;border-radius:18px;box-shadow:0 4px 18px #0001}.card h3{margin-top:0;color:#0b5d4b}
+.price{font-size:34px;font-weight:bold;color:#0b5d4b}label{font-weight:bold;display:block;margin-top:14px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #b9ccc5;border-radius:10px;font-size:16px;margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.two{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.faq button{margin:5px;padding:10px 14px;border-radius:20px;border:1px solid #12805c;background:white;color:#0b5d4b;cursor:pointer;font-weight:bold}
+.answer{background:#e8f6f0;padding:16px;border-radius:12px;min-height:58px}.out{background:#14312b;color:white;padding:18px;border-radius:14px;white-space:pre-wrap;display:none}
+.small{font-size:14px;color:#5b6f69}footer{padding:28px;text-align:center;color:#5b6f69}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#073b4c,#118ab2,#06d6a0);background-size:220% 220%;animation:flow 9s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff22;animation:float 6s ease-in-out infinite}
+.hero:before{width:220px;height:220px;right:-60px;top:-70px}.hero:after{width:130px;height:130px;right:150px;bottom:-60px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+.card{transition:.35s}.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px #073b4c22}
+.btn{transition:.25s}.btn:hover{transform:translateY(-2px) scale(1.02)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.show{opacity:1;transform:none}
+.price{transition:.3s}.badge{animation:pulse 2.4s infinite}@keyframes pulse{50%{transform:scale(1.05)}}
+.progress{height:10px;background:#dff5ea;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#06d6a0;transition:width .6s}
+</style></head><body>
+<div class="demo">Preview for R&R Environmental Services - test bookings go to the page maker, not the owner yet.</div>
+<header class="hero"><div class="wrap"><span class="badge">Kent septic tank specialists</span>
+<h1>Septic tank emptying in Kent, made easy.</h1>
+<p>See a clear price guide, answer a few quick questions, and request your booking in under 2 minutes. No long phone call needed.</p>
+<a class="btn" href="#book">Book tank emptying</a> <a class="btn btn2" href="#price">See price guide</a>
+<p><strong>Based in Tenterden, Kent.</strong> Exact service areas to be confirmed by the owner.</p></div></header>
+<main class="wrap">
+<section class="grid reveal">
+<div class="card"><h3>1. Tell us about your tank</h3><p>Postcode, tank size, access and last empty date.</p></div>
+<div class="card"><h3>2. Get a clear quote</h3><p>The owner checks your details and confirms the exact price before work starts.</p></div>
+<div class="card"><h3>3. Never forget again</h3><p>We save your next reminder date, so your tank is emptied on time.</p></div>
+</section>
+<section id="price" class="card reveal"><h2>Price guide</h2><div class="price">£200 to £225</div>
+<p>Typical guide for a standard domestic septic tank empty. Final price depends on tank size, access and distance.</p>
+<p class="small">Guide only. R&R Environmental confirms the exact price before any work starts.</p></section>
+<section class="card reveal"><h2>Instant price estimator</h2><div class="progress"><div class="bar" id="bar"></div></div><div class="two"><div><label>Tank size</label><select id="estSize" onchange="estimate()"><option value="0">Standard domestic</option><option value="40">Large domestic +£40</option><option value="90">Commercial +£90</option></select></div>
+<div><label>Access</label><select id="estAccess" onchange="estimate()"><option value="0">Easy access</option><option value="25">Long hose +£25</option><option value="50">Tight access +£50</option></select></div></div>
+<div class="two"><div><label>Distance</label><select id="estDist" onchange="estimate()"><option value="0">Near Tenterden</option><option value="30">Further Kent +£30</option></select></div>
+<div><label>Urgency</label><select id="estUrgent" onchange="estimate()"><option value="0">Normal booking</option><option value="35">Urgent +£35</option></select></div></div>
+<p class="price" id="estOut">£200 to £225</p><p class="small">Guide only. Owner confirms exact price.</p></section>
+<section class="card reveal"><h2>Is your tank due?</h2><label>When was it last emptied?</label><input type="date" id="lastDate">
+<p><button class="btn" onclick="checkDue()">Check my reminder date</button></p><div class="answer" id="dueOut">Choose a date and press check.</div></section>
+<section id="book" class="card reveal"><h2>Request a booking</h2><p>Fill this in. In the live version, this goes straight to the owner email.</p>
+<form id="form"><div class="two"><div><label>Your name</label><input id="name" required></div><div><label>Phone</label><input id="phone" required></div></div>
+<label>Your email</label><input id="email" type="email" required placeholder="you@example.co.uk">
+<label style="font-weight:normal"><input type="checkbox" id="remind" style="width:auto"> Remind me next year before my tank is due</label>
+<div class="two"><div><label>Postcode</label><input id="postcode" required placeholder="TN30 ..."></div><div><label>Tank size</label><select id="size"><option>Not sure</option><option>Small domestic</option><option>Standard domestic</option><option>Large domestic</option><option>Commercial</option></select></div></div>
+<div class="two"><div><label>Access for tanker</label><select id="access"><option>Easy access</option><option>Long hose needed</option><option>Tight access</option><option>Not sure</option></select></div>
+<div><label>How urgent?</label><select id="urgency"><option>Within 2 weeks</option><option>This week</option><option>Urgent, tank full</option><option>Just planning</option></select></div></div>
+<label>Preferred booking date</label><input type="date" id="prefDate"><label>Last empty date, if known</label><input type="date" id="lastEmpty">
+<label>Anything else?</label><textarea id="notes" rows="3" placeholder="Gate code, dogs, parking, tank location..."></textarea>
+<p><button class="btn" type="submit">Send booking request</button></p></form>
+<div class="out" id="out"></div></section>
+<section class="card faq reveal"><h2>Quick answers</h2>
+<button onclick="faq(0)">How often?</button><button onclick="faq(1)">How much?</button><button onclick="faq(2)">What access?</button><button onclick="faq(3)">How book?</button>
+<div class="answer" id="faqOut">Tap a question, or type below.</div>
+<label>Ask a question</label><input id="chatQ" placeholder="price, access, how often, area...">
+<p><button class="btn" onclick="chat()">Ask</button></p></section>
+<section class="card reveal"><h2>Why customers choose a local family firm</h2><p>R&R Environmental Services is a pure septic specialist, family run since 2002, based in Munlochy. This page simply makes booking easier for customers who prefer to book online.</p>
+<p><a href="https://randrenvironmentalservices.co.uk/">Visit the current R&R Environmental website</a></p></section>
+</main><footer>Preview booking page for R&R Environmental Services, Tenterden, Kent.</footer>
+<script>
+const answers=[
+"Most domestic septic tanks need emptying every 1 to 2 years. Your reminder date helps you stay on time.",
+"Guide is £200 to £225 for a standard domestic tank. The owner confirms the exact price before work.",
+"Please keep the tank lid clear and tell us if the tanker needs a long hose or access is tight.",
+"Fill the short form above. In the live version, the owner gets your details by email and confirms your booking."];
+function faq(i){document.getElementById('faqOut').textContent=answers[i]}
+function estimate(){let x=['estSize','estAccess','estDist','estUrgent'].reduce((s,id)=>s+ +document.getElementById(id).value,0);
+document.getElementById('estOut').textContent='£'+(200+x)+' to £'+(225+x);document.getElementById('bar').style.width=Math.min(100,35+x/2)+'%'}
+function chat(){let q=document.getElementById('chatQ').value.toLowerCase();let a='Please fill the booking form and the owner will confirm. You can ask about price, access, area or how often.';
+if(q.includes('price')||q.includes('cost')||q.includes('much'))a=answers[1];
+else if(q.includes('access')||q.includes('hose')||q.includes('gate'))a=answers[2];
+else if(q.includes('often')||q.includes('year')||q.includes('due'))a=answers[0];
+else if(q.includes('area')||q.includes('postcode')||q.includes('cover'))a='Based in Tenterden, Kent. Enter your postcode in the booking form and the owner will confirm cover.';
+else if(q.includes('book'))a=answers[3];
+document.getElementById('faqOut').textContent=a}
+function addYear(d){let x=new Date(d);x.setFullYear(x.getFullYear()+1);return x}
+function fmt(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+function checkDue(){let v=document.getElementById('lastDate').value;let o=document.getElementById('dueOut');
+if(!v){o.textContent='Please choose your last empty date.';return}
+let next=addYear(v);let days=Math.ceil((next-new Date())/86400000);
+o.textContent=days<=0?'Your tank is due now. Next reminder date was '+fmt(next)+'. Please book soon.':'You are not due yet. Your next reminder date is '+fmt(next)+' ('+days+' days).';}
+document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();
+let v=id=>document.getElementById(id).value;
+let next=v('lastEmpty')?fmt(addYear(v('lastEmpty'))):'Owner to set after booking';
+let area=v('postcode').trim().toUpperCase().startsWith('TN')?'Kent TN postcode, likely cover, owner confirms':'Outside TN postcode, owner must confirm cover';
+let summary='Name: '+v('name')+'\nPhone: '+v('phone')+'\nEmail: '+v('email')+'\nReminder: '+(document.getElementById('remind').checked?'Yes':'No')+'\nPostcode: '+v('postcode')+'\nArea check: '+area+'\nTank: '+v('size')+'\nAccess: '+v('access')+'\nUrgency: '+v('urgency')+'\nPreferred date: '+(v('prefDate')||'Flexible')+'\nEstimate: '+document.getElementById('estOut').textContent+'\nNext reminder: '+next+'\nNotes: '+(v('notes')||'None');
+let out=document.getElementById('out');out.style.display='block';out.textContent='Sending test booking...';
+try{let r=await fetch('https://formsubmit.co/ajax/damnpasha2@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'R&R Environmental test booking',message:summary,name:v('name'),email:v('email'),phone:v('phone'),postcode:v('postcode')})});
+out.textContent=(r.ok?'Test booking sent to the page maker. Owner receives bookings only after owner approval.':'Send failed, please copy this summary.')+'\n\n'+summary;}
+catch(err){out.textContent='Send failed, please copy this summary.\n\n'+summary}
+out.scrollIntoView({behavior:'smooth'});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));estimate();
+</script></body></html>
